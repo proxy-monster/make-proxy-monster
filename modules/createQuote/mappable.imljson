@@ -1,0 +1,27 @@
+[
+	{ "name": "product", "type": "select", "label": "Product", "required": true, "options": { "store": [{"label":"Residential (per GB)","value":"residential"},{"label":"Unlimited residential (per speed)","value":"unlimited"},{"label":"ISP (static residential)","value":"isp"},{"label":"Datacenter (dedicated IPv4)","value":"datacenter"},{"label":"Rotating datacenter","value":"rotating_datacenter"},{"label":"IPv6","value":"ipv6"}], "nested": {
+		"residential": [ { "name": "gb", "type": "uinteger", "label": "Traffic (GB)", "required": true, "help": "Never expires." } ],
+		"unlimited": [
+			{ "name": "mbps", "type": "uinteger", "label": "Speed (Mbps)", "required": true },
+			{ "name": "days", "type": "select", "label": "Duration", "required": true, "options": [ {"label":"1 hour (200 Mbps only)","value":0}, {"label":"1 day","value":1}, {"label":"7 days","value":7}, {"label":"30 days","value":30}, {"label":"60 days","value":60} ] }
+		],
+		"isp": [
+			{ "name": "quantity", "type": "uinteger", "label": "Number of IPs", "required": true },
+			{ "name": "country", "type": "select", "label": "Country", "required": true, "options": [ {"label":"DE","value":"DE"},{"label":"ES","value":"ES"},{"label":"FR","value":"FR"},{"label":"GB","value":"GB"},{"label":"HK","value":"HK"},{"label":"IL","value":"IL"},{"label":"IT","value":"IT"},{"label":"NL","value":"NL"},{"label":"PL","value":"PL"},{"label":"SG","value":"SG"},{"label":"UA","value":"UA"},{"label":"US","value":"US"} ] },
+			{ "name": "months", "type": "uinteger", "label": "Months", "default": 1, "validate": { "min": 1, "max": 24 } }
+		],
+		"datacenter": [
+			{ "name": "quantity", "type": "uinteger", "label": "Number of IPs", "required": true },
+			{ "name": "country", "type": "select", "label": "Country", "required": true, "options": [ {"label":"CA","value":"CA"},{"label":"DE","value":"DE"},{"label":"FR","value":"FR"},{"label":"GB","value":"GB"},{"label":"NL","value":"NL"},{"label":"US","value":"US"} ] },
+			{ "name": "months", "type": "uinteger", "label": "Months", "default": 1, "validate": { "min": 1, "max": 12 } }
+		],
+		"rotating_datacenter": [
+			{ "name": "days", "type": "select", "label": "Duration", "required": true, "options": [ {"label":"1 day","value":1}, {"label":"7 days","value":7}, {"label":"30 days","value":30} ] }
+		],
+		"ipv6": [
+			{ "name": "threads", "type": "uinteger", "label": "Threads", "required": true },
+			{ "name": "months", "type": "uinteger", "label": "Months", "default": 1, "validate": { "min": 1, "max": 12 } }
+		]
+	} } },
+	{ "name": "promo_code", "type": "text", "label": "Promo code" }
+]

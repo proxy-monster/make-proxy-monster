@@ -1,0 +1,15 @@
+{
+	"url": "/orders",
+	"method": "POST",
+	"headers": { "Idempotency-Key": "{{ifempty(parameters.idempotency_key; executionId + '-' + uuid)}}" },
+	"body": {
+		"product": "{{parameters.product}}", "gb": "{{parameters.gb}}", "mbps": "{{parameters.mbps}}", "days": "{{parameters.days}}", "quantity": "{{parameters.quantity}}", "country": "{{parameters.country}}", "threads": "{{parameters.threads}}", "months": "{{parameters.months}}",
+		"promo_code": "{{ifempty(parameters.promo_code; undefined)}}",
+		"label": "{{ifempty(parameters.label; undefined)}}",
+		"external_ref": "{{ifempty(parameters.external_ref; undefined)}}",
+		"auto_renew": "{{parameters.auto_renew}}",
+		"whitelist_ips": "{{parameters.whitelist_ips}}"
+	},
+	"type": "json",
+	"response": { "output": "{{body}}" }
+}

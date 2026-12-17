@@ -1,0 +1,15 @@
+{
+	"baseUrl": "https://dashboard.proxy.monster/api/v1",
+	"headers": {
+		"Authorization": "Bearer {{connection.apiToken}}",
+		"Accept": "application/json"
+	},
+	"response": {
+		"error": {
+			"message": "[{{statusCode}}] {{body.error.code}}: {{body.error.message}}"
+		}
+	},
+	"log": {
+		"sanitize": ["request.headers.authorization"]
+	}
+}

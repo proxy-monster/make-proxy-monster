@@ -1,0 +1,9 @@
+[
+	{ "name": "service_id", "type": "text", "label": "Service ID" },
+	{ "name": "product", "type": "text", "label": "Product" },
+	{ "name": "format", "type": "text", "label": "Format" },
+	{ "name": "protocol", "type": "text", "label": "Protocol" },
+	{ "name": "count", "type": "number", "label": "Count" },
+	{ "name": "lines", "type": "array", "label": "Lines", "spec": { "type": "text" } },
+	{ "name": "warnings", "type": "array", "label": "Warnings", "spec": { "type": "text" } }
+]

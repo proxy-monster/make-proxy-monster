@@ -1,0 +1,6 @@
+[
+	{ "name": "product", "type": "select", "label": "Product", "options": [{"label":"Residential (per GB)","value":"residential"},{"label":"Unlimited residential (per speed)","value":"unlimited"},{"label":"ISP (static residential)","value":"isp"},{"label":"Datacenter (dedicated IPv4)","value":"datacenter"},{"label":"Rotating datacenter","value":"rotating_datacenter"},{"label":"IPv6","value":"ipv6"}] },
+	{ "name": "status", "type": "select", "label": "Status", "options": [ {"label":"Active","value":"active"}, {"label":"Preparing","value":"preparing"}, {"label":"Suspended","value":"suspended"}, {"label":"Expired","value":"expired"}, {"label":"Cancelled","value":"cancelled"}, {"label":"Failed","value":"failed"} ] },
+	{ "name": "external_ref", "type": "text", "label": "External reference" },
+	{ "name": "limit", "type": "uinteger", "label": "Limit", "default": 100 }
+]

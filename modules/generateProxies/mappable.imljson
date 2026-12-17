@@ -1,0 +1,11 @@
+[
+	{ "name": "service_id", "type": "select", "label": "Service", "required": true, "options": "rpc://listServices" },
+	{ "name": "format", "type": "select", "label": "Format", "default": "host_port_user_pass", "options": [ {"label":"host:port:user:pass","value":"host_port_user_pass"}, {"label":"user:pass@host:port","value":"user_pass_at_host_port"}, {"label":"scheme://user:pass@host:port","value":"url"}, {"label":"host:port (allowed-IP authentication)","value":"host_port"} ] },
+	{ "name": "protocol", "type": "select", "label": "Protocol", "default": "http", "options": [ {"label":"HTTP","value":"http"}, {"label":"HTTPS (TLS to the proxy, residential)","value":"https"}, {"label":"SOCKS5","value":"socks5"} ] },
+	{ "name": "quantity", "type": "uinteger", "label": "Number of lines", "default": 10 },
+	{ "name": "country", "type": "text", "label": "Country", "help": "ISO code, e.g. US." },
+	{ "name": "state", "type": "text", "label": "State", "help": "By name, e.g. california." },
+	{ "name": "city", "type": "text", "label": "City", "help": "By name, e.g. new york." },
+	{ "name": "session", "type": "select", "label": "Session", "options": [ {"label":"Rotating (new IP per request)","value":"rotating"}, {"label":"Sticky (keep the IP)","value":"sticky"} ] },
+	{ "name": "session_minutes", "type": "uinteger", "label": "Sticky minutes", "validate": { "min": 1, "max": 1440 } }
+]

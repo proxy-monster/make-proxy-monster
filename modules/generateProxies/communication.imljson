@@ -1,0 +1,15 @@
+{
+	"url": "/services/{{encodeURL(parameters.service_id)}}/proxy-list",
+	"qs": {
+		"output": "json",
+		"format": "{{parameters.format}}",
+		"protocol": "{{parameters.protocol}}",
+		"quantity": "{{parameters.quantity}}",
+		"country": "{{ifempty(parameters.country; undefined)}}",
+		"state": "{{ifempty(parameters.state; undefined)}}",
+		"city": "{{ifempty(parameters.city; undefined)}}",
+		"session": "{{ifempty(parameters.session; undefined)}}",
+		"session_minutes": "{{ifempty(parameters.session_minutes; undefined)}}"
+	},
+	"response": { "output": "{{body}}" }
+}

@@ -1,0 +1,15 @@
+{
+	"url": "/services",
+	"qs": { "limit": 100, "status": "active" },
+	"response": {
+		"iterate": "{{body.data}}",
+		"output": {
+			"label": "{{ifempty(item.label; item.product)}} ({{item.id}})",
+			"value": "{{item.id}}"
+		}
+	},
+	"pagination": {
+		"qs": { "cursor": "{{body.next_cursor}}" },
+		"condition": "{{body.has_more}}"
+	}
+}

@@ -1,0 +1,9 @@
+[
+	{
+		"name": "apiToken",
+		"type": "password",
+		"label": "API Token",
+		"help": "Create a token at dashboard.proxy.monster → Developers → API tokens. Scope `read` to list and generate proxies; add `orders` to buy.",
+		"required": true
+	}
+]

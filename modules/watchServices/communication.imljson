@@ -1,0 +1,9 @@
+{
+	"url": "/services",
+	"qs": { "limit": 100 },
+	"response": {
+		"iterate": "{{body.data}}",
+		"output": "{{item}}",
+		"trigger": { "id": "{{item.id}}", "date": "{{item.created_at}}", "type": "date", "order": "desc" }
+	}
+}
